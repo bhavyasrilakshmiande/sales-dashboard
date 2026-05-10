@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sales Dashboard</title>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      min-height:100vh;
+      padding:20px;
+      color:white;
+    }
+
+    .dashboard{
+      max-width:1400px;
+      margin:auto;
+    }
+
+    .title{
+      text-align:center;
+      margin-bottom:25px;
+    }
+
+    .title h1{
+      font-size:40px;
+      margin-bottom:10px;
+    }
+
+    .title p{
+      opacity:0.8;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px,1fr));
+      gap:20px;
+    }
+
+    .card{
+      background: rgba(255,255,255,0.12);
+      border-radius:20px;
+      padding:20px;
+      backdrop-filter: blur(10px);
+      box-shadow:0 8px 20px rgba(0,0,0,0.25);
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-5px);
+    }
+
+    .card h2{
+      text-align:center;
+      margin-bottom:15px;
+      font-size:22px;
+    }
+
+    canvas{
+      width:100% !important;
+      height:300px !important;
+    }
+
+    @media(max-width:768px){
+      .title h1{
+        font-size:28px;
+      }
+
+      canvas{
+        height:250px !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="dashboard">
+
+    <div class="title">
+      <h1>📊 Sales Data Dashboard</h1>
+      <p>Modern Responsive Visualization Dashboard using Chart.js</p>
+    </div>
+
+    <div class="grid">
+
+      <!-- Bar Chart -->
+      <div class="card">
+        <h2>Bar Chart - Monthly Sales</h2>
+        <canvas id="barChart"></canvas>
+      </div>
+
+      <!-- Pie Chart -->
+      <div class="card">
+        <h2>Pie Chart - Product Share</h2>
+        <canvas id="pieChart"></canvas>
+      </div>
+
+      <!-- Line Chart -->
+      <div class="card">
+        <h2>Line Chart - Revenue Growth</h2>
+        <canvas id="lineChart"></canvas>
+      </div>
+
+      <!-- Doughnut Chart -->
+      <div class="card">
+        <h2>Doughnut Chart - Customer Types</h2>
+        <canvas id="doughnutChart"></canvas>
+      </div>
+
+      <!-- Area Chart -->
+      <div class="card" style="grid-column: span 2;">
+        <h2>Area Chart - Profit Analysis</h2>
+        <canvas id="areaChart"></canvas>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // Common Labels
+    const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul"];
+
+    // Bar Chart
+    new Chart(document.getElementById("barChart"), {
+      type: "bar",
+      data: {
+        labels: months,
+        datasets: [{
+          label: "Sales",
+          data: [120, 190, 300, 250, 420, 380, 500],
+          backgroundColor: [
+            "#ff6384",
+            "#36a2eb",
+            "#ffce56",
+            "#4bc0c0",
+            "#9966ff",
+            "#ff9f40",
+            "#00d084"
+          ],
+          borderRadius: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins:{
+          legend:{display:false}
+        }
+      }
+    });
+
+    // Pie Chart
+    new Chart(document.getElementById("pieChart"), {
+      type: "pie",
+      data: {
+        labels: ["Electronics", "Fashion", "Sports", "Furniture"],
+        datasets: [{
+          data: [35, 25, 20, 20],
+          backgroundColor: [
+            "#ff6384",
+            "#36a2eb",
+            "#ffce56",
+            "#4bc0c0"
+          ]
+        }]
+      },
+      options: {
+        responsive: true
+      }
+    });
+
+    // Line Chart
+    new Chart(document.getElementById("lineChart"), {
+      type: "line",
+      data: {
+        labels: months,
+        datasets: [{
+          label: "Revenue",
+          data: [100, 200, 180, 350, 300, 450, 550],
+          borderColor: "#00ffcc",
+          backgroundColor: "rgba(0,255,204,0.2)",
+          tension: 0.4,
+          fill: false,
+          pointBackgroundColor:"#fff",
+          pointRadius:5
+        }]
+      },
+      options: {
+        responsive: true
+      }
+    });
+
+    // Doughnut Chart
+    new Chart(document.getElementById("doughnutChart"), {
+      type: "doughnut",
+      data: {
+        labels: ["New Customers", "Returning Customers"],
+        datasets: [{
+          data: [60, 40],
+          backgroundColor: [
+            "#9966ff",
+            "#ff9f40"
+          ]
+        }]
+      },
+      options: {
+        responsive: true
+      }
+    });
+
+    // Area Chart
+    new Chart(document.getElementById("areaChart"), {
+      type: "line",
+      data: {
+        labels: months,
+        datasets: [{
+          label: "Profit",
+          data: [80, 120, 200, 180, 300, 280, 400],
+          borderColor: "#ffce56",
+          backgroundColor: "rgba(255,206,86,0.4)",
+          fill: true,
+          tension: 0.4,
+          pointBackgroundColor:"#fff",
+          pointRadius:5
+        }]
+      },
+      options: {
+        responsive: true
+      }
+    });
+
+  </script>
+
+</body>
+</html>
